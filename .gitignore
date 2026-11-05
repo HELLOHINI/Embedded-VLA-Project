@@ -247,3 +247,6 @@ id_ed25519*
 
 # ===== Robot raw run logs (keep locally; publish curated summaries separately after secret check) =====
 robot/logs/
+
+# ===== Camera run logs (keep locally) =====
+vision/logs/

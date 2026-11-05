@@ -413,11 +413,12 @@ def pose_checkpoints(pose, sid, start, pts, next_desc):
     return cps
 
 
-def run_step(ctx, servo_id, phase, idx, target, allowed, expected_before, ref_others=None):
+def run_step(ctx, servo_id, phase, idx, target, allowed, expected_before, ref_others=None, move_ms=None):
     """한 단계: 이동 전 읽기 -> (STOP 확인) -> 명령 -> 도달 대기 -> 정착 후 여러 번 읽기 -> 판정.
 
     통과면 마지막 읽기값을 돌려준다. 실패는 StepFailed, 통신·피드백 이상은 ArmFault.
     ref_others: 시험 자세 기준 다른 서보 각도 (단계별 변화와 누적 변화 중 큰 쪽으로 판정).
+    move_ms: 이동 시간 고정값(ms). None이면 직전 실측 각도와 목표 차이로 계산. 어느 쪽이든 안전 계층이 검사한다.
     """
     s, arm = ctx.s, ctx.arm
     row = {"servo": servo_id, "phase": phase, "step": idx, "target_deg": target}
@@ -430,7 +431,7 @@ def run_step(ctx, servo_id, phase, idx, target, allowed, expected_before, ref_ot
                 before, expected_before, s["tolerance_deg"]))
         others_before = read_all(ctx, exclude=servo_id)
         row["others_before"] = fmt_angles(others_before)
-        ms = move_time_ms(target - before, s)
+        ms = move_ms if move_ms is not None else move_time_ms(target - before, s)
         row.update(move_ms=ms, delta_deg=target - before)
         ctx.check_stop()   # 명령 직전 마지막 확인
         ctx.log.info("[%s-%d] 서보 %d: %d도 -> 목표 %d도 (%+d도, %d ms)",
