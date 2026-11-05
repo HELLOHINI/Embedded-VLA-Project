@@ -218,3 +218,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== Embedded-VLA-Project: credentials / secrets =====
+# Environment files (.env is already ignored above); keep the secret-free template trackable
+.env.*
+!.env.example
+
+# Dedicated secret storage folders (put real credential files here)
+secrets/
+.secrets/
+credentials/
+
+# Google service account / OAuth credential files
+*service_account*.json
+*service-account*.json
+credentials*.json
+client_secret*.json
+token.json
+token.pickle
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# ===== Robot raw run logs (keep locally; publish curated summaries separately after secret check) =====
+robot/logs/
