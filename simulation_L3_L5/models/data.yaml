@@ -1,0 +1,13 @@
+path: C:/YOLO_Training/yolo_final_dataset
+train: images/train
+val: images/val
+test: images/test
+nc: 7
+names:
+- battery
+- wood_cube
+- eraser
+- vita500
+- pingpong
+- paper_cup
+- defect

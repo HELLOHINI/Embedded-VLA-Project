@@ -1,0 +1,6 @@
+mujoco==3.2.5
+numpy>=1.26,<3
+scipy>=1.11,<2
+opencv-contrib-python-headless>=4.8,<5
+onnxruntime>=1.17,<2
+PyYAML>=6,<7
