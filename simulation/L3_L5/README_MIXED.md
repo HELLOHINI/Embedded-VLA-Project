@@ -1,11 +1,11 @@
 # MuJoCo 무작위 배치 및 LLM 명령
 
-압축 안의 `DoFBot_Hybrid_Command` 폴더를 기존 `.venv`가 있는 프로젝트 루트에 놓습니다.
+GitHub 저장소 루트에서 `simulation/L3_L5/`의 통합본을 실행합니다.
 프로젝트 루트의 PowerShell에서 실행합니다. Pillow가 없는 환경에서는 첫 줄을 한 번 실행합니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install "Pillow>=9.2,<13"
-.\.venv\Scripts\python.exe .\DoFBot_Hybrid_Command\dofbot_sim.py
+.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py
 ```
 
 - 기본 모드는 3종을 무작위 배치하며 정상품과 불량품을 각각 한 개 이상 포함합니다. `--mixed-defects`도 같은 모드를 실행합니다.
@@ -45,7 +45,7 @@
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install sounddevice faster-whisper
-.\.venv\Scripts\python.exe .\DoFBot_Hybrid_Command\dofbot_sim.py
+.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py
 ```
 
 명령칸 옆 **마이크**를 눌러 말합니다. 말을 마친 뒤 잠시 기다리거나 **녹음 완료**를 누르면 한국어 음성이 명령칸에 입력됩니다. 문장을 확인하고 **Enter**를 누릅니다. 처음 변환할 때는 Whisper small 모델을 내려받기 위해 인터넷 연결이 필요합니다. 녹음은 기본 입력 장치를 사용합니다.
@@ -63,7 +63,7 @@
 ```powershell
 ollama pull qwen3:4b-instruct
 ollama pull qwen3-vl:8b-instruct
-.\.venv\Scripts\python.exe .\compare_ollama_models.py
+.\.venv\Scripts\python.exe .\simulation\L3_L5\compare_ollama_models.py
 ```
 
 8B를 선택한 경우 PowerShell에서 `$env:DOFBOT_OLLAMA_MODEL = "qwen3-vl:8b-instruct"`를 지정한 뒤 실행합니다.

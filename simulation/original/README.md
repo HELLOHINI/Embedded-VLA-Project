@@ -1,4 +1,6 @@
-﻿# DoFBot MuJoCo 시뮬레이션
+﻿# DoFBot 초기 MuJoCo 관절 제어 데모
+
+아래 명령은 GitHub 저장소 최상위 폴더 기준입니다. 이 버전은 L2/L3~L5 통합본 이전의 초기 관절 제어 데모입니다.
 
 Windows PowerShell, Python 3.12, MuJoCo 3.2.5 기준.
 

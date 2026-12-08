@@ -1,8 +1,5 @@
-# MuJoCo 언어 모듈 사본
+# MuJoCo Language 참조 코드
 
-`L3_L5/`에는 `simulation/L3_L5/`에서 가져온 자연어 인식·검증·의미 해석 코드가 있습니다.
+`L3_L5/`에 `simulation/L3_L5/`의 `command_final/`, `command_recognition/`, `scene_language.py`, `source_command_validation.py`, `hybrid_rules.py`를 복사한 상태입니다.
 
-- 기준 원본: `simulation/L3_L5/`
-- 이 폴더는 기능별 소스 아카이브입니다. `simulation/L3_L5`의 다른 모듈을 import하거나 원본 상대 경로를 전제할 수 있으므로, 이 폴더만 단독 실행 가능하다고 보장하지 않습니다.
-- 실물 DoFBOT용 명령 처리 코드는 추후 별도 `dofbot/` 하위 폴더로 추가합니다.
-- 기능 수정 시 사본과 원본의 동기화 여부를 확인하세요.
+이 폴더는 **기능별 조회용 사본**이며 다른 모듈을 상대 경로로 가져오기 때문에 단독 실행할 수 없습니다. 실행은 [simulation/L3_L5](../../../simulation/L3_L5/)에서 수행하세요. 수정 시 원본과 참고 사본 동기화가 필요합니다. 실물 DoFBOT용 코드는 미반영 상태입니다.

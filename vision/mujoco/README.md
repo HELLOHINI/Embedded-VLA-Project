@@ -1,8 +1,9 @@
-# MuJoCo 비전 모듈 사본
+# MuJoCo Vision 참조 코드
 
-`L2/`, `L3_L5/`에는 각 시뮬레이션 버전의 `vision.py`, 카메라 자세·시트 보정, 교정 이미지, `models/`(ONNX 모델과 클래스 설정)를 복사했습니다.
+`L2/`, `L3_L5/`의 `vision.py`, `camera_pose.py`, `sheet_calibration.py`, `calib_mat.png`는 각 시뮬레이션의 동일 사본입니다.
 
-- 원본: `simulation/L2/`, `simulation/L3_L5/`
-- 같은 모델이 두 경로에 존재할 수 있으니 수정/재학습 시 버전 일치 여부를 점검하세요.
-- 텍스처·물체 모델·시뮬레이터 실행기는 원본 시뮬레이션 폴더에 있으며, 이 폴더 단독 실행은 검증하지 않았습니다.
-- 실물 DoFBOT 비전 코드는 이후 `vision/dofbot/`에 별도 추가합니다.
+YOLO 모델은 중복 복사하지 않고 실행본을 참조합니다:
+- [L2 모델](../../../simulation/L2/models/best.onnx)
+- [L3~L5 모델](../../../simulation/L3_L5/models/best.onnx)
+
+본 폴더에 모델 파일이 없으므로 직접 실행하지 마세요. 정식 실행은 `simulation/` 원본을 사용합니다. 실물 DoFBOT Vision 코드는 추후 별도로 반영합니다.

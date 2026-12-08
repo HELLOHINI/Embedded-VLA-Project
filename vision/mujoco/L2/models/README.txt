@@ -1,1 +1,0 @@
-Uploaded team YOLO11n model, exported 2026-11-14. Runtime uses best.onnx; best.pt is not loaded. data.yaml class order verified against ONNX metadata. Metadata producer: Ultralytics 8.4.212; license: AGPL-3.0 (https://ultralytics.com/license). No retraining performed.

@@ -1,21 +1,21 @@
-# DoFBot L2 고정 데모와 실기 이식 참고 코드
+# DoFBot L2 발표용 MuJoCo 고정 데모와 실기 이식 참고 코드
 
-Windows PC에서 재현하는 MuJoCo 기준본입니다. 압축을 풀고 VS Code에서
-`simulation_L2` 폴더가 있는 프로젝트 루트를 엽니다.
+Windows PC에서 재현하는 MuJoCo 기준본입니다. GitHub 저장소를 내려받고 VS Code에서
+GitHub 저장소 최상위 폴더를 VS Code에서 엽니다.
 
 ## 고정 데모 실행
 
 기존 가상환경에서 PowerShell로 실행합니다.
 
 ```powershell
-.\.venv\Scripts\python.exe .\simulation_L2\dofbot_sim.py
+.\.venv\Scripts\python.exe .\simulation\L2\dofbot_sim.py
 ```
 
 가상환경이 없다면 아래 명령으로 만듭니다. 이 설치 목록은 Windows PC 시뮬레이션용입니다.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\simulation_L2\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\simulation\L2\requirements.txt
 ```
 
 시작하면 LOOK에서 작업지를 스캔하고 사용자의 명령을 기다립니다. Reset을

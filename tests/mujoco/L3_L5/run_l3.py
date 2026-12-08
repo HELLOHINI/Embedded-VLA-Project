@@ -1,23 +1,9 @@
-"""Open the validated L3 scenarios using this Python environment."""
-import os
+"""Run the canonical simulation test without duplicating sources."""
 from pathlib import Path
 import subprocess
 import sys
 
-
-def main():
-    backend = Path(__file__).resolve().parent / "_backend"
-    env = os.environ.copy()
-    env.setdefault("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-    command = [
-        sys.executable, "-X", "utf8", "-u", str(backend / "l3_demo_viewer_v1.py"),
-        *sys.argv[1:],
-    ]
-    try:
-        return subprocess.run(command, cwd=backend, env=env, check=False).returncode
-    except KeyboardInterrupt:
-        return 130
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+SCRIPT = Path(__file__).resolve().parents[3] / "simulation" / "L3_L5" / "l3/run_l3.py"
+if not SCRIPT.is_file():
+    raise SystemExit(f"원본 시험 스크립트를 찾을 수 없음: {SCRIPT}")
+raise SystemExit(subprocess.call([sys.executable, str(SCRIPT), *sys.argv[1:]], cwd=SCRIPT.parent))

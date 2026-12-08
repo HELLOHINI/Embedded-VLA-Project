@@ -250,3 +250,10 @@ robot/logs/
 
 # ===== Camera run logs (keep locally) =====
 vision/logs/
+
+# Embedded-VLA additional local environments and generated data
+.venv-*/
+.venv_*/
+**/*_runs/
+**/agent_logs/
+**/pick_logs/

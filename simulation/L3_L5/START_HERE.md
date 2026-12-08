@@ -1,10 +1,10 @@
 # DoFBot 통합 한국어 명령 해석
 
-압축을 풀어 `DoFBot_Hybrid_Command` 폴더를 기존 `.venv`가 있는 프로젝트 루트에 놓고 PowerShell에서 실행한다. 기존 환경에 의존성이 빠져 있다면 먼저 첫 줄을 실행한다.
+GitHub 저장소 루트에서 `simulation/L3_L5/` 통합본을 PowerShell로 실행한다. 기존 환경에 의존성이 빠져 있다면 먼저 첫 줄을 실행한다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r .\DoFBot_Hybrid_Command\requirements.txt
-.\.venv\Scripts\python.exe .\DoFBot_Hybrid_Command\dofbot_sim.py
+.\.venv\Scripts\python.exe -m pip install -r .\simulation\L3_L5\requirements.txt
+.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py
 ```
 
 실행 후 F2 또는 화면의 명령칸에서 한국어 문장을 입력한다. 기본 실행은 정상·불량 물체가 섞여 있는 무작위 장면이다.
@@ -21,7 +21,7 @@
 ```powershell
 Invoke-RestMethod "http://127.0.0.1:11435/api/tags"
 $env:DOFBOT_OLLAMA_URL = "http://127.0.0.1:11435"
-.\.venv\Scripts\python.exe .\DoFBot_Hybrid_Command\dofbot_sim.py
+.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py
 ```
 
 다른 Ollama 모델을 쓰려면 같은 창에서 `DOFBOT_OLLAMA_MODEL` 환경 변수에 설치된 모델 이름을 지정한다.

@@ -1,8 +1,12 @@
-# MuJoCo 개발·검증 스크립트 사본
+# MuJoCo 테스트 진입점
 
-`L3_L5/`에는 `simulation/L3_L5/l3/_backend/`의 L3 물체 모델·파지·품질 검사·명령 시험 스크립트와 모델 비교 스크립트를 보관했습니다.
+`L3_L5/`에는 원본 스크립트를 호출하는 래퍼만 보관합니다. 개발 실험 스크립트 약 50개의 원본은 `simulation/L3_L5/l3/_backend/`에 있으며 중복 사본을 정리했습니다.
 
-- `_backend`의 시험 스크립트는 개발 프로브(probe)이며 성공이 입증된 자동화 테스트로 간주하지 않습니다.
-- 일부 스크립트는 상대 경로의 에셋, MuJoCo 실행 파일 또는 시뮬레이션 내부 모듈이 필요할 수 있습니다. 실행할 때는 원본 `simulation/L3_L5`를 기준으로 확인하세요.
-- L2 전용 독립 테스트 파일은 이번 원본에서 확인되지 않아 별도 생성하지 않았습니다.
-- 실물 DoFBOT 시험 및 로그는 추후 `tests/dofbot/`에 별도로 보관할 수 있습니다.
+저장소 루트에서:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\mujoco\L3_L5\run_l3.py --self-test
+.\.venv\Scripts\python.exe .\tests\mujoco\L3_L5\compare_ollama_models.py
+```
+
+실행 환경과 Ollama 모델 설치 등이 필요합니다. 이 정리 작업은 저장소의 경로를 검토했지만 실제 시뮬레이션 테스트를 실행하지는 않았습니다.

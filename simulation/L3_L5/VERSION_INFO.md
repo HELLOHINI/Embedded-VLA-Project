@@ -1,23 +1,22 @@
-# simulation_L3_L5
+# simulation/L3_L5 — 버전 및 재현 정보
 
-이 폴더는 2026년 12월 8일 전달된 `DoFBot_Hybrid_Command.zip`을 기반으로 한 L3~L5 MuJoCo/LLM 통합 시뮬레이션 스냅샷입니다.
+이 폴더는 2026-12-08 업로드한 DoFBOT Hybrid Command 기반의 **MuJoCo L3~L5 통합 시뮬레이션 스냅샷**입니다. 실물 DoFBOT 최종 검증 버전이 아닙니다.
 
-원본 소스 및 실행 자산은 유지하고 Python `__pycache__`, `.pyc`, 과거 자동 생성 실험 결과(`*_runs`)만 제외하였습니다. 실제 DoFBOT 실기체 검증이 완료된 버전이라고 보아서는 안 됩니다.
+- 초기 관절 데모: `simulation/original/`
+- L2 발표용 독립 실행본: `simulation/L2/`
+- L3~L5 자연어 통합본: `simulation/L3_L5/`
+- 실행에 필요한 ONNX·URDF/STL·텍스처 자산은 버전 폴더마다 유지합니다.
+- `vision/mujoco`, `language/mujoco`, `integration/mujoco`의 소스는 기능별 조회용 **사본**입니다.
 
-## 실행 (저장소 최상위 폴더의 PowerShell)
+## 실행 — GitHub 저장소 최상위 PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\simulation_L3_L5\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\simulation\L3_L5\requirements.txt
 ollama pull qwen3:4b-instruct
-.\.venv\Scripts\python.exe .\simulation_L3_L5\dofbot_sim.py
+.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py
 ```
 
-자세한 해석 우선순위, Ollama 포트 포워딩, 한국어 명령 예시는 `START_HERE.md`를 참고하십시오.
+옵션과 Ollama 주소, 음성 입력은 `README.md`, `README_MIXED.md`, `START_HERE.md` 참고.
 
-## 주의
-
-- L2 발표 원본은 이 폴더와 별도로 `simulation_L2/`에 보존하십시오.
-- URDF/STL 및 ONNX 모델 등 이진 자산을 포함하므로 GitHub 업로드 시 전체 폴더를 함께 올려야 합니다.
-- `--fixed-demo`는 통합본에 들어 있는 고정 데모 모드이며 11월 L2 발표 당시 원본과 같다는 의미는 아닙니다.
-- 실행·성능 수치는 현재 사용 환경에서 별도 검증이 필요합니다.
+> 과거 압축본의 파일명과 경로를 현재 GitHub 경로로 변경했습니다. 정적 코드 검토 외 실제 실행과 성능 검증은 아직 수행하지 않았습니다.
