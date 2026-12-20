@@ -2,7 +2,7 @@
 
 Jetson Nano + DOFBOT 기반 Vision · Language · Action 통합 제조 셀 프로젝트입니다. 한국어 자연어 명령으로 정상·불량 물체를 인식하고, 작업 계획을 검증한 뒤 Pick & Place를 수행합니다. MuJoCo에서 사전 개발하고 실물에 단계별로 적용합니다.
 
-> GitHub의 시뮬레이션과 실물 DoFBOT 코드는 구분해서 사용합니다. 실물 통합 관련 GUI·에이전트·시험 코드가 추가되었으며, 현재 저장소만으로 실물 전체의 재현을 보장하지 않습니다.
+> 본 저장소는 MuJoCo 기반 시뮬레이션 실행본과 실물 DOFBOT의 통합 GUI, 자연어 명령 처리, 객체 판별 및 성능 검증 관련 주요 개발 코드를 포함합니다. 실물 구동에는 장비별 제어 모듈과 하드웨어 환경 및 보정 설정이 필요합니다.
 
 ## 주요 기능
 
@@ -75,17 +75,20 @@ YOLO11n, 입력 640×640, 50 Epoch. Colab Tesla T4에서 24 Epoch까지 학습�
 
 | 경로 | 용도 |
 | --- | --- |
-| `simulation/original/` | 초기 MuJoCo 관절 구동 |
-| `simulation/L2/` | L2 발표용 고정 배치·YOLO·Pick & Place |
-| `simulation/L3_L5/` | Hybrid Command·복합 명령·정상/불량 혼합 MuJoCo |
-| `vision/` | 초기 카메라 스트림 및 MuJoCo Vision 참고 사본 |
-| `language/` | MuJoCo 자연어 명령 해석 참고 사본 |
-| `robot/` | 초기 실물 서보 진단과 자체 안전 계층 |
-| `integration/` | 실물 GUI·명령 에이전트·불량품 판별 관련 코드, Google Sheets 로거 및 MuJoCo GUI 사본 |
-| `models/` | 특징 추출 모델 및 YOLO 가중치 |
-| `tests/` | 시뮬레이션 시험 진입점 및 통합 관련 시험 코드 |
+| [`simulation/original/`](simulation/original/) | 초기 MuJoCo 관절 제어 |
+| [`simulation/L2/`](simulation/L2/) | YOLO 기반 객체 인식 및 Pick & Place |
+| [`simulation/L3_L5/`](simulation/L3_L5/) | Hybrid Command 기반 자연어 분류 시뮬레이션 |
+| [`vision/`](vision/) | 카메라 영상 처리 및 MuJoCo 좌표 추정 참고 모듈 |
+| [`language/`](language/) | 자연어 해석 및 명령 검증 참고 모듈 |
+| [`robot/`](robot/) | 실물 서보 모터 진단 및 안전 제어 |
+| [`integration/`](integration/) | 실물 통합 GUI·L3~L5 명령 에이전트·불량품 판별 및 기록 연동 |
+| [`models/`](models/) | YOLO 가중치 및 TensorRT 특징 추출 모델 |
+| [`tests/`](tests/) | 자연어 처리·재검출 및 통합 성능 검증 관련 시험 코드 |
+| [`docs/`](docs/) | 시스템 구성 및 통합 블록도 |
 
-### Windows PowerShell (저장소 루트에서)
+## MuJoCo 시뮬레이션 실행 방법 (Windows PowerShell)
+
+저장소 최상위 폴더에서 실행합니다. Python 3.12와 Ollama가 설치되어 있어야 하며, 자연어 명령에 Ollama를 사용하는 경우 Ollama 서비스가 실행 중이어야 합니다.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -98,11 +101,11 @@ ollama pull qwen3:4b-instruct
 - L3~L5 불량 전용: `.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py --defects-only`
 - L3~L5 고정 배치: `.\.venv\Scripts\python.exe .\simulation\L3_L5\dofbot_sim.py --fixed-demo`
 
-기타 옵션·의존성은 각 시뮬레이션 README 참조. 실행 경로만 정적 검토했으며 실제 PC 구동 검증은 별도 필요합니다.
+기타 실행 옵션 및 의존성은 [L2 README](simulation/L2/README.md)와 [L3~L5 README](simulation/L3_L5/README.md)를 참고하세요. 위 명령은 Windows PC의 MuJoCo 실행용이며, 실물 로봇의 구동 명령과는 구분됩니다. 저장소 경로 및 실행 옵션을 확인했으며, PC 환경별 설치 및 구동 확인이 필요합니다.
 
 ## 운영 원칙
 
-- 실행 기준은 `simulation/`; `vision/mujoco`, `language/mujoco`, `integration/mujoco`는 **조회용 사본**이며 독립 실행 보증하지 않음.
-- `tests/mujoco`에는 원본 시험 코드 실행 진입점이 있으며, `tests/`에 실물 통합 관련 시험 코드도 있습니다.
-- 실물 통합 코드와 시뮬레이션 코드를 구분하고 기존 기본 기능을 덮어쓰지 않음.
-- 가상환경, 비밀번호/토큰, 원시 로그는 Git에 커밋하지 않음. 안전 지침은 [CLAUDE.md](CLAUDE.md) 참조.
+- MuJoCo 실행 기준은 `simulation/`입니다. `vision/mujoco`, `language/mujoco`, `integration/mujoco`는 기능별 조회용 사본으로 독립 실행을 보증하지 않습니다.
+- `tests/mujoco`에는 시뮬레이션 시험 진입점이 있으며, `tests/`에는 실물 통합 관련 시험 코드도 포함됩니다. 시험별 의존성 및 구동 환경을 확인해야 합니다.
+- 실물 제어 코드와 시뮬레이션 코드는 구분하여 관리하며, 실물은 장비 및 안전 설정을 확인한 뒤 구동합니다.
+- 가상환경, 인증정보, 임시 캐시 및 원시 로그는 신규 커밋에서 제외하는 것을 원칙으로 합니다. 안전 지침은 [CLAUDE.md](CLAUDE.md)를 참고하세요.
