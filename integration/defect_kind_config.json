@@ -1,0 +1,11 @@
+{
+  "_doc": "불량품 종류 판별 설정 (integration/defect_kind.py). 유사도는 코사인 유사도 (확률·정확도 아님)",
+  "min_sim": 0.60,
+  "_min_sim_note": "1순위 종류 유사도 최소값. 첫 값 — 검증 결과로 조정",
+  "min_gap": 0.03,
+  "_min_gap_note": "1·2순위 유사도 차 최소값. 이보다 작으면 구분 애매로 실행 안 함",
+  "top_k": 3,
+  "crop_margin_frac": 0.10,
+  "val_frac": 0.3,
+  "_val_note": "영상 묶음(clip) 단위로 약 30% 를 검증용으로 고정 분할 (참고 등록 안 함)"
+}
