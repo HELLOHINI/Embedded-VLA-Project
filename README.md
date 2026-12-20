@@ -13,16 +13,7 @@ Jetson Nano + DoFBOT 기반 Vision · Language · Robot 통합 제조 셀 프로
 
 ## 실행 구조
 
-```mermaid
-flowchart LR
-    A[카메라 관측] --> B[Vision 및 좌표 추정]
-    C[사용자 명령] --> D[Hybrid Command]
-    B --> E[명령 및 장면 검증]
-    D --> E
-    E --> F[Pick & Place]
-    F --> G[실행 결과 확인]
-    G --> E
-```
+![VLA 통합 시스템 구성 및 실행 흐름](docs/system_architecture.png)
 
 MuJoCo 시뮬레이션은 별도 실행 환경이며, 실물 제어에서는 기구학·카메라·서보 보정과 안전 점검이 필요합니다.
 
